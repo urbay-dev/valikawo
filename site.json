@@ -1,0 +1,211 @@
+{
+  "phone": "",
+  "hero": {
+    "badge": "Wedding Organizer · Mataram",
+    "title": "Your Moment, Perfectly Taken Care Of.",
+    "desc": "Dari persiapan pertama hingga hari pernikahan, kami mendampingi Anda agar setiap momen bisa dinikmati bersama keluarga.",
+    "bgImage": "/veil.webp"
+  },
+  "stats": [
+    {
+      "value": "2019",
+      "label": "Berdiri sejak"
+    },
+    {
+      "value": "10–15",
+      "label": "Kru per acara"
+    },
+    {
+      "value": "1.000",
+      "label": "Tamu maksimal"
+    }
+  ],
+  "about": {
+    "badge": "Tentang Valika",
+    "title": "We Are Valika, We Are Family.",
+    "desc1": "Sejak Januari 2019, kami mendampingi pasangan dan keluarga dalam mempersiapkan pernikahan. Nama Valika terinspirasi dari kata Arab “Valeeqa” yang berarti kepercayaan.",
+    "desc2": "Bagi kami, menjadi bagian dari keluarga dimulai dengan mendengarkan. Kami ingin tahu tradisi apa yang ingin Anda jaga, siapa saja yang akan terlibat, dan momen apa yang paling Anda nantikan.",
+    "image1": "/team.jpg",
+    "image2": "/assistant.jpg",
+    "feature1Title": "Bersama keluarga",
+    "feature1Desc": "Dalam rapat keluarga, kami membahas persiapan dan mendengar masukan untuk setiap prosesi.",
+    "feature2Title": "Di sisi Anda",
+    "feature2Desc": "Seorang asisten pribadi mendampingi Anda sejak memilih busana hingga hari pernikahan."
+  },
+  "services": [
+    {
+      "title": "Konsultasi",
+      "desc": "Ceritakan pernikahan yang Anda bayangkan. Kami membantu memetakan kebutuhan tempat, vendor, dan perlengkapan.",
+      "items": []
+    },
+    {
+      "title": "Perencanaan",
+      "desc": "Bersama Anda, kami menyusun anggaran, merinci dan memesan jasa vendor, melengkapi biodata, serta menyiapkan jadwal dan susunan acara.",
+      "items": []
+    },
+    {
+      "title": "Fitting",
+      "desc": "Asisten pribadi menemani Anda memilih busana dan aksesori sesuai tema dan palet warna, lalu mencatat detail untuk hari acara.",
+      "items": []
+    },
+    {
+      "title": "Layout & Moodboard",
+      "desc": "Kami membuat denah 2D dan menyusun referensi visual bersama vendor dekorasi berdasarkan gambar pilihan Anda.",
+      "items": []
+    },
+    {
+      "title": "Dokumen pernikahan",
+      "desc": "Kami membantu menyiapkan berkas seperti N1, N2, dan N3, lalu menyerahkannya ke KUA untuk pendaftaran dan bimbingan pernikahan.",
+      "items": []
+    },
+    {
+      "title": "Food Testing",
+      "desc": "Kami menyampaikan pilihan menu ke katering dan mengatur sesi uji rasa atau konfirmasi menu bila uji rasa tidak tersedia.",
+      "items": []
+    },
+    {
+      "title": "Rapat keluarga",
+      "desc": "Kami menyampaikan perkembangan persiapan dan mengajak keluarga membahas urutan prosesi.",
+      "items": []
+    },
+    {
+      "title": "Technical Meeting",
+      "desc": "Keluarga bertemu dengan para vendor untuk membahas kesiapan dan tanggung jawab masing-masing.",
+      "items": []
+    },
+    {
+      "title": "Vendor Monitoring",
+      "desc": "Saat vendor masuk ke lokasi, tim produksi memeriksa kelengkapan dan kesesuaian peralatan dengan kesepakatan.",
+      "items": []
+    },
+    {
+      "title": "Gladi bersih",
+      "desc": "Kami mencoba urutan acara bersama pihak yang terlibat untuk memastikan semua siap sebelum prosesi dimulai.",
+      "items": []
+    },
+    {
+      "title": "Wedding Team",
+      "desc": "Tim Valika mendampingi Anda sejak perencanaan hingga seluruh rangkaian acara selesai.",
+      "items": [
+        "Event Manager mengoordinasikan seluruh tim dan vendor.",
+        "Stage Manager mengatur kegiatan di pelaminan.",
+        "Tim produksi menyiapkan denah, moodboard, serta keluar masuk peralatan vendor.",
+        "Personal Assistant mendampingi kedua mempelai.",
+        "LO MC dan LO Band menghubungkan pembawa acara dan pengisi acara dengan Stage Manager.",
+        "PIC VIP mendampingi tamu khusus sejak datang hingga pulang.",
+        "Runners menangani transportasi dan kebutuhan mendadak. Helpers membantu kru dalam tugas teknis dan operasional."
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "Minimalist Wedding",
+      "badge": "1 acara",
+      "desc": "4 jam",
+      "price": "Rp 15.000.000",
+      "featured": false,
+      "items": [
+        "Maksimal 1.000 tamu",
+        "10–15 kru",
+        "Indoor atau outdoor"
+      ]
+    },
+    {
+      "name": "Simple Wedding",
+      "badge": "2 acara",
+      "desc": "7 jam",
+      "price": "Rp 17.500.000",
+      "featured": false,
+      "items": [
+        "Maksimal 1.000 tamu",
+        "10–15 kru",
+        "Indoor atau outdoor"
+      ]
+    },
+    {
+      "name": "Premium Wedding",
+      "badge": "2 acara",
+      "desc": "13 jam",
+      "price": "Rp 20.000.000",
+      "featured": false,
+      "items": [
+        "Maksimal 1.000 tamu",
+        "10–15 kru",
+        "Indoor atau outdoor"
+      ]
+    },
+    {
+      "name": "Exclusive Wedding",
+      "badge": "3 acara",
+      "desc": "13 jam",
+      "price": "Rp 25.000.000",
+      "featured": false,
+      "items": [
+        "Maksimal 1.000 tamu",
+        "10–15 kru",
+        "Indoor atau outdoor"
+      ]
+    },
+    {
+      "name": "Royal Wedding",
+      "badge": "3 acara",
+      "desc": "15 jam",
+      "price": "Rp 30.000.000",
+      "featured": false,
+      "items": [
+        "Maksimal 1.000 tamu",
+        "10–15 kru",
+        "Indoor atau outdoor"
+      ]
+    }
+  ],
+  "portfolio": [
+    {
+      "title": "Langkah pertama",
+      "image": "/celebration.webp",
+      "location": "Inspirasi pernikahan"
+    },
+    {
+      "title": "Jamuan di taman",
+      "image": "/table.webp",
+      "location": "Inspirasi pernikahan"
+    },
+    {
+      "title": "Genggam tangan",
+      "image": "/hands.webp",
+      "location": "Inspirasi pernikahan"
+    },
+    {
+      "title": "Dua cincin",
+      "image": "/rings.webp",
+      "location": "Inspirasi pernikahan"
+    },
+    {
+      "title": "Di bawah langit terbuka",
+      "image": "/garden.webp",
+      "location": "Inspirasi pernikahan"
+    },
+    {
+      "title": "Perayaan bersama",
+      "image": "/ceremony.webp",
+      "location": "Inspirasi pernikahan"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Adinda & Rian",
+      "quote": "Tim Valika sangat sabar dan sigap. Rundown acara kami yang sangat padat berjalan on-time tanpa ada satu pun insiden. Orang tua kami pun merasa sangat tenang dan terlayani.",
+      "event": "Contoh testimoni"
+    },
+    {
+      "name": "Clarabella & Dimas",
+      "quote": "Dari awal brainstorming ide dekorasi sampai negosiasi vendor katering, Valika hemat banyak sekali waktu dan bujet kami. Hasilnya benar-benar di luar ekspektasi!",
+      "event": "Contoh testimoni"
+    },
+    {
+      "name": "Natasha & Aldi",
+      "quote": "Satu kata: profesional! Kru Valika sigap mengurus semua detail kecil, mulai dari gaun robek kecil sampai timing musik akad. Sangat recommended untuk calon pengantin.",
+      "event": "Contoh testimoni"
+    }
+  ]
+}

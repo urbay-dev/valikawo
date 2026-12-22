@@ -1,0 +1,101 @@
+#tentang {
+  display:grid;
+  grid-template-columns:45% 48%;
+  align-items:center;
+  justify-content:space-between;
+  width:min(88%,1240px);
+  margin:auto;
+  padding-block:clamp(76px,8vw,128px);
+}
+.about-portraits {
+  position:relative;
+  aspect-ratio:5/6;
+  --gold:#ad906b;
+}
+.about-main,.about-inset {
+  position:absolute;
+  overflow:hidden;
+  background:#e9e0d3;
+}
+.about-main {
+  inset:0 auto auto 0;
+  width:74%;
+  aspect-ratio:2/3;
+  border-radius:2px 38% 2px 2px;
+}
+.about-portraits img {width:100%;height:100%;object-fit:cover}
+.about-inset {
+  width:41%;
+  aspect-ratio:2/3;
+  bottom:0;
+  right:0;
+  outline:8px solid var(--paper);
+  box-shadow:0 20px 44px #412d161c;
+}
+.about-year {
+  position:absolute;
+  right:0;
+  top:8%;
+  bottom:55%;
+  width:23%;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  color:#80613f;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.24em;
+}
+.about-year b {font:italic clamp(27px,3vw,48px)/1.25 "Cormorant Garamond",serif;letter-spacing:-.04em}
+.about-year::after {content:"";margin-top:14px;width:1px;flex:1;background:var(--gold);transform-origin:top}
+.about-story .eyebrow {display:flex;align-items:center;gap:16px}
+.about-story .eyebrow::before {content:"";height:1px;width:42px;background:#b99c77}
+#about-title {
+  font-size:clamp(50px,5.7vw,86px);
+  line-height:.98;
+  letter-spacing:-.045em;
+  margin:24px 0 28px;
+}
+#about-title em {display:block;color:#8a6743}
+.about-story > p:not(.eyebrow) {color:#5b554c;font-size:15px;line-height:1.85;margin-top:14px}
+.about-values {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-top:32px;
+  border-top:1px solid #d8cbb9;
+  padding-top:26px;
+}
+.about-values svg {fill:none;stroke:#977447;stroke-width:1.35;stroke-linecap:round;width:36px}
+.about-values h3 {font-size:clamp(22px,1.8vw,28px);font-weight:600;margin:8px 0 4px;letter-spacing:-.02em}
+.about-values p {color:#676054;font-size:13px;line-height:1.7}
+@media(max-width:960px) {
+  #tentang {grid-template-columns:41% 54%}
+  .about-values {gap:16px}
+  .about-story > p:not(.eyebrow) {font-size:14px}
+}
+@media(max-width:760px) {
+  #tentang {grid-template-columns:1fr;gap:44px;max-width:520px}
+  .about-portraits {width:90%;max-width:340px;margin:auto}
+  .about-inset {outline-width:5px}
+  .about-year {font-size:8px}
+  #about-title {font-size:clamp(43px,12vw,62px);margin:18px 0 22px}
+  .about-values {grid-template-columns:1fr;gap:22px}
+  .about-values > div {display:grid;grid-template-columns:36px 1fr;column-gap:16px}
+  .about-values svg {grid-row:span 2}
+  .about-values h3 {margin:0 0 4px;line-height:1.2}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #tentang.arrived {animation:none}
+  #tentang.arrived .about-main {animation:about-reveal 1.1s cubic-bezier(.22,.65,.25,1) backwards}
+  #tentang.arrived .about-main img {animation:settle 2.2s ease-out}
+  #tentang.arrived .about-inset,
+  #tentang .about-story.arrived > * {animation:appear .85s cubic-bezier(.2,.65,.3,1) .15s backwards}
+  #tentang.arrived .about-year::after {animation:about-line .9s ease-out .25s backwards}
+  #tentang.arrived .about-inset {animation-delay:.38s}
+  #tentang .about-story.arrived h2 {animation-delay:.24s}
+  #tentang .about-story.arrived p:not(.eyebrow) {animation-delay:.34s}
+  #tentang .about-story.arrived .about-values {animation-delay:.45s}
+  @keyframes about-reveal {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
+  @keyframes about-line {from {transform:scaleY(0)}}
+}

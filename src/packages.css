@@ -1,0 +1,73 @@
+#paket {
+  padding:clamp(72px,7vw,120px) var(--edge);
+  background:#fffdf9;
+}
+.package-layout {
+  display:grid;
+  grid-template-columns:36% 1fr;
+  gap:7%;
+  max-width:1320px;
+  margin:auto;
+}
+.package-photo {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:end;
+  overflow:hidden;
+  border-radius:180px 180px 4px 4px;
+  background:#443b2d;
+  color:white;
+}
+.package-photo img,.package-photo::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+.package-photo::after {
+  content:"";
+  background:linear-gradient(transparent 40%,#17140ff5);
+  z-index:-1;
+}
+.package-photo div {padding:10%;width:100%}
+.package-photo p {font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#fbe6c4;margin-bottom:16px}
+.package-photo li {font:400 clamp(22px,2vw,32px)/1.45 "Cormorant Garamond",serif}
+.package-choices h2 {margin:14px 0 18px;text-wrap:balance}
+.package-choices em {color:#896741}
+.package-note {font-size:14px;color:#655c50;line-height:1.8;max-width:56ch;margin-bottom:30px}
+.package-option {
+  display:grid;
+  grid-template-columns:26px 1fr auto;
+  align-items:center;
+  gap:16px;
+  padding:21px 0;
+  border-top:1px solid #dfd6c9;
+  transition:background .25s,color .25s;
+}
+.package-option:last-child {border-bottom:1px solid #dfd6c9}
+.package-option:hover,.package-option:focus-visible {background:#f8f3eb;color:#785631}
+.package-number {color:#906f4e;font-size:11px;letter-spacing:.12em}
+.package-option h3 {font-weight:600;font-size:clamp(25px,2.1vw,34px);line-height:1.1}
+.package-option p {margin-top:7px;color:#6b6256;font-size:13px}
+.package-price {text-align:right;white-space:nowrap}
+.package-price strong {font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.package-price span {margin-top:6px;display:flex;align-items:center;justify-content:end;gap:8px;font-size:12px;color:#805b33}
+.package-price svg {transition:transform .25s}
+.package-option:hover svg {transform:translate(2px,-2px)}
+@media(max-width:960px) {
+  .package-layout {grid-template-columns:1fr;gap:28px}
+  .package-photo {border-radius:4px;min-height:235px}
+  .package-photo img {object-position:50% 65%}
+  .package-photo::after {background:linear-gradient(90deg,#181611d9,transparent 85%)}
+  .package-photo div {padding:28px}
+}
+@media(max-width:600px) {
+  .package-option {grid-template-columns:1fr auto;gap:10px}
+  .package-number {display:none}
+  .package-option h3 {font-size:22px}
+  .package-price strong {font-size:14px}
+  .package-option p,.package-price span {font-size:12px}
+}

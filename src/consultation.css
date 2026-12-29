@@ -45,7 +45,8 @@
 }
 .consult-panel h3 {font-size:clamp(32px,2.8vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
 .consult-panel label {display:block;font-size:13px;font-weight:500;min-width:0}
-.consult-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.consult-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:16px}
+.date-display {display:none}
 .field-wrap {display:block;position:relative;margin-top:9px}
 .consult-panel svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .field-wrap svg {position:absolute;top:50%;left:15px;color:#96734d;transform:translateY(-50%);pointer-events:none}
@@ -83,7 +84,43 @@
 .consult-panel button:disabled {opacity:.7;cursor:wait}
 @media(max-width:980px) {
   .consult-panel {grid-template-columns:40% minmax(0,1fr)}
-  .consult-pair {grid-template-columns:1fr}
+  .consult-pair {grid-template-columns:minmax(0,1fr)}
+  .consult-panel form {min-width:0;grid-template-columns:minmax(0,1fr)}
+  .consult-panel input[type=date] {
+    position:absolute;
+    inset:0;
+    opacity:0;
+    z-index:1;
+    max-width:100%;
+    padding:0;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .consult-panel input[type=date]::-webkit-calendar-picker-indicator {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    padding:0;
+    margin:0;
+  }
+  .date-display {
+    display:flex;
+    align-items:center;
+    height:51px;
+    padding:0 12px 0 45px;
+    background:white;
+    border:1px solid #dcd3c6;
+    border-radius:5px;
+    font-size:16px;
+    font-weight:400;
+    pointer-events:none;
+  }
+  .consult-panel input[type=date]:invalid + .date-display {color:#827c73}
+  .consult-panel input[type=date]:focus + .date-display {
+    border-color:#947044;
+    box-shadow:0 0 0 3px #b58a5225;
+  }
 }
 @media(max-width:760px) {
   .consult-panel {grid-template-columns:minmax(0,1fr)}

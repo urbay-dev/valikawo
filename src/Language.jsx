@@ -68,7 +68,7 @@ export function LanguagePicker({ closeMenu }) {
     onKeyDown={e => { if (e.key === 'Escape') close(); }}>
     <button ref={trigger} type="button" aria-label={t('Pilih bahasa') + ', ' + language.toUpperCase()}
       aria-expanded={open} onClick={() => { closeMenu(); setOpen(!open); }}>
-      <Flag code={language}/>{language.toUpperCase()}<i/>
+      <Flag code={language}/><i aria-hidden="true"/>
     </button>
     {open && <div className="language-options">
       {['id','en'].map(code => <button type="button" key={code} lang={code}

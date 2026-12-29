@@ -19,7 +19,12 @@ function Field({ label, icon, children }) {
 }
 
 export default function Consultation({ data, form, setForm, onSubmit }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dateText = form.date
+    ? new Intl.DateTimeFormat(language === 'id' ? 'id-ID' : 'en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+      }).format(new Date(form.date))
+    : t('Pilih tanggal');
   const [pending, setPending] = useState(false);
   const bind = name => ({
     name, value: form[name] ?? '',
@@ -57,6 +62,13 @@ export default function Consultation({ data, form, setForm, onSubmit }) {
         <div className="consult-pair">
           <Field label={t('Tanggal rencana')}>
             <input {...bind('date')} type="date" required />
+            <span className="date-display" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M7 3v4m10-4v4M3 10h18M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/>
+              </svg>
+              {dateText}
+            </span>
           </Field>
           <Field label={t('Jumlah tamu (opsional)')} icon="guests">
             <input {...bind('guests')} type="number" min="1" placeholder="300" />

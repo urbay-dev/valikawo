@@ -1,3 +1,4 @@
+import { useLanguage } from './Language';
 import React, { useState } from 'react';
 
 const stages = [
@@ -7,6 +8,7 @@ const stages = [
 ];
 
 export default function Services({ items }) {
+  const { t } = useLanguage();
   const [stage, setStage] = useState(0);
   const [expanded, setExpanded] = useState(0);
   const start = stage * 4;
@@ -15,16 +17,16 @@ export default function Services({ items }) {
     <div className="service-wrap">
       <div className="service-art">
         <img key={stage} loading="lazy" src={stages[stage].image} alt="" />
-        <div><span>0{stage + 1}</span>{stages[stage].name}</div>
+        <div><span>0{stage + 1}</span>{t(stages[stage].name)}</div>
       </div>
       <div className="service-copy">
-        <p className="eyebrow">Layanan Valika</p>
-        <h2>Dari konsultasi hingga <em>hari pernikahan</em></h2>
-        <div className="stage-picker" role="group" aria-label="Tahap pernikahan">
+        <p className="eyebrow">{t('Layanan Valika')}</p>
+        <h2>{t('Dari konsultasi hingga')} <em>{t('hari pernikahan')}</em></h2>
+        <div className="stage-picker" role="group" aria-label={t('Tahap pernikahan')}>
           {stages.map(({name},i) => i*4 < items.length && (
             <button key={name} aria-pressed={i === stage} onClick={() => {
               if (i !== stage) { setStage(i); setExpanded(i*4); }
-            }}>{name}</button>
+            }}>{t(name)}</button>
           ))}
         </div>
         <div key={stage} className="service-list">

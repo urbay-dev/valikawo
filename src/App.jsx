@@ -1,3 +1,4 @@
+import { Language, useLanguage, useLanguageSetting, translateContent } from './Language';
 import React, { useState, useEffect } from 'react';
 
 import FALLBACK_DATA from '../site.json';
@@ -27,6 +28,9 @@ function navigateRoute(path) {
 export default function App() {
   const [data, setData] = useState(FALLBACK_DATA);
   const [isAdmin, setIsAdmin] = useState(isAdminRoute);
+  const locale = useLanguageSetting(isAdmin);
+  const { t, language } = locale;
+  const displayData = React.useMemo(() => isAdmin ? data : translateContent(data, language), [data, language, isAdmin]);
   const [authToken, setAuthToken] = useState(() => localStorage.getItem('valika_admin_token') || '');
   const [loginError, setLoginError] = useState('');
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
@@ -165,14 +169,14 @@ export default function App() {
       });
       if (!response.ok) throw new Error();
     } catch {
-      showToast('Permintaan belum tersimpan. Silakan coba lagi.');
+      showToast(t('Permintaan belum tersimpan. Silakan coba lagi.'));
       return;
     }
     if (data.phone) {
-      const choice = leadForm.packageName ? ' Paket pilihan saya ' + leadForm.packageName + '.' : '';
-      window.open(waLink(`Halo Valika, saya ${leadForm.name} ingin konsultasi pernikahan tanggal ${leadForm.date}.${choice}`), '_blank');
+      const choice = leadForm.packageName ? (language === 'en' ? ' My preferred package is ' : ' Paket pilihan saya ') + leadForm.packageName + '.' : '';
+      window.open(waLink(language === 'en' ? `Hello Valika, I’m ${leadForm.name}. I’d like to discuss my wedding on ${leadForm.date}.${choice}` : `Halo Valika, saya ${leadForm.name} ingin konsultasi pernikahan tanggal ${leadForm.date}.${choice}`), '_blank');
     }
-    showToast('Permintaan konsultasi tersimpan.');
+    showToast(t('Permintaan konsultasi tersimpan.'));
     setLeadForm({ name: '', date: '', guests: '' });
   };
 
@@ -289,7 +293,7 @@ export default function App() {
     }
   };
 
-  const waLink = (msg = 'Halo Valika Wedding, saya ingin konsultasi pernikahan') =>
+  const waLink = (msg = t('Halo Valika Wedding, saya ingin konsultasi pernikahan')) =>
     data.phone ? `https://wa.me/${data.phone}?text=${encodeURIComponent(msg)}` : '#konsultasi';
 
   return (
@@ -335,8 +339,9 @@ export default function App() {
           />
         )
       ) : (
+        <Language.Provider value={locale}>
         <LandingView
-          data={data}
+          data={displayData}
           waLink={waLink}
           mobileMenuOpen={mobileMenuOpen}
           setMobileMenuOpen={setMobileMenuOpen}
@@ -344,12 +349,14 @@ export default function App() {
           setLeadForm={setLeadForm}
           handleLeadSubmit={handleLeadSubmit}
         />
+        </Language.Provider>
       )}
     </div>
   );
 }
 
 function LandingView({ data, waLink, mobileMenuOpen, setMobileMenuOpen, leadForm, setLeadForm, handleLeadSubmit }) {
+  const { t } = useLanguage();
   return (
     <div className="valika-page" id="beranda">
       <Cover data={data} waLink={waLink} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
@@ -368,25 +375,25 @@ function LandingView({ data, waLink, mobileMenuOpen, setMobileMenuOpen, leadForm
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#beranda" aria-label="Valika Wedding Organizer, kembali ke beranda">
+            <a href="#beranda" aria-label={t('Valika Wedding Organizer, kembali ke beranda')}>
               <img src="/valika-white.png" alt="Valika Wedding Organizer" width="218" height="55" />
             </a>
             <p>{data.about.title}</p>
-            <span>Mataram, Lombok · Sejak 2019</span>
+            <span>{t('Mataram, Lombok · Sejak 2019')}</span>
           </div>
-          <nav aria-label="Navigasi footer">
-            <h2>Jelajahi</h2>
-            <a href="#tentang">Tentang Valika</a>
-            <a href="#layanan">Layanan</a>
-            {!!data.portfolio?.length && <a href="#portofolio">Portofolio</a>}
-            {!!data.testimonials?.length && <a href="#testimoni">Testimoni</a>}
-            {!!data.packages.length && <a href="#paket">Paket</a>}
+          <nav aria-label={t('Navigasi footer')}>
+            <h2>{t('Jelajahi')}</h2>
+            <a href="#tentang">{t('Tentang Valika')}</a>
+            <a href="#layanan">{t('Layanan')}</a>
+            {!!data.portfolio?.length && <a href="#portofolio">{t('Portofolio')}</a>}
+            {!!data.testimonials?.length && <a href="#testimoni">{t('Testimoni')}</a>}
+            {!!data.packages.length && <a href="#paket">{t('Paket')}</a>}
           </nav>
           <div className="footer-contact">
-            <h2>Hubungi kami</h2>
-            <p>Sudah punya <em>tanggal pilihan?</em></p>
+            <h2>{t('Hubungi kami')}</h2>
+            <p>{t('Sudah punya')} <em>{t('tanggal pilihan?')}</em></p>
             <a href={waLink()}>
-              {data.phone ? 'Konsultasi via WhatsApp' : 'Mulai konsultasi'}
+              {data.phone ? t('Konsultasi via WhatsApp') : t('Mulai konsultasi')}
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M3 15 15 3M3 3h12v12" />
               </svg>
@@ -395,13 +402,22 @@ function LandingView({ data, waLink, mobileMenuOpen, setMobileMenuOpen, leadForm
         </div>
         <div className="footer-base">
           <small>© {new Date().getFullYear()} Valika Wedding Organizer</small>
-          <a href="#beranda">Kembali ke atas
+          <a href="#beranda">{t('Kembali ke atas')}
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="M9 16V2M3 8l6-6 6 6" />
             </svg>
           </a>
         </div>
       </footer>
+      <a className="floating-wa" href="https://wa.me/6282341081672"
+        target="_blank" rel="noopener noreferrer"
+        aria-label={t('Hubungi Valika lewat WhatsApp di +62 823-4108-1672')}>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="none" stroke="currentColor" strokeWidth="2.3"
+            d="M5.2 22.6A12.7 12.7 0 1 1 10 27.1L3.4 29Z" />
+          <path fill="currentColor" d="M11.2 9.1c.5 0 .8.1 1 .7l1.4 3.2c.2.5 0 .8-.3 1.2l-1 1.2c-.2.2-.2.5 0 .8a11 11 0 0 0 5.5 4.6c.4.2.6.1.9-.2l1.5-1.9c.3-.4.6-.4 1-.2l3 1.5c.5.2.6.4.5.9-.1 1.7-1.3 3-3.1 3.3-1.4.3-3.4-.3-5.4-1.3-3.3-1.6-5.8-4.4-7.4-7.3-1.2-2.4-.7-4.6.8-6 .4-.4.9-.5 1.6-.5Z"/>
+        </svg>
+      </a>
     </div>
   );
 }

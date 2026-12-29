@@ -1,3 +1,4 @@
+import { useLanguage } from './Language';
 import React, { useState } from 'react';
 import './consultation.css';
 
@@ -18,6 +19,7 @@ function Field({ label, icon, children }) {
 }
 
 export default function Consultation({ data, form, setForm, onSubmit }) {
+  const { t } = useLanguage();
   const [pending, setPending] = useState(false);
   const bind = name => ({
     name, value: form[name] ?? '',
@@ -39,30 +41,30 @@ export default function Consultation({ data, form, setForm, onSubmit }) {
       <div className="consult-story">
         <img src="/wedding.jpg" loading="lazy" alt="" />
         <div>
-          <p className="eyebrow">Konsultasi pernikahan</p>
-          <h2 id="consult-title">Ceritakan rencana <em>pernikahan Anda</em></h2>
-          <p>Masih menimbang pilihan paket? Tim Valika bisa membantu menyesuaikannya dengan jumlah tamu dan rangkaian acara Anda.</p>
+          <p className="eyebrow">{t('Konsultasi pernikahan')}</p>
+          <h2 id="consult-title">{t('Ceritakan rencana')} <em>{t('pernikahan Anda')}</em></h2>
+          <p>{t('Masih menimbang pilihan paket? Tim Valika bisa membantu menyesuaikannya dengan jumlah tamu dan rangkaian acara Anda.')}</p>
         </div>
       </div>
       <form onSubmit={submit} aria-busy={pending}>
-        <h3>Detail pernikahan</h3>
-        <Field label="Nama pasangan" icon="couple">
+        <h3>{t('Detail pernikahan')}</h3>
+        <Field label={t('Nama pasangan')} icon="couple">
           <input {...bind('name')} required pattern=".*\S.*" placeholder="Sarah & Dion" />
         </Field>
-        {!data.phone && <Field label="Nomor WhatsApp" icon="phone">
-          <input {...bind('contact')} type="tel" autoComplete="tel" required pattern="[+]?[0-9]{9,15}" placeholder="081234567890" title="Masukkan 9–15 angka tanpa spasi" />
+        {!data.phone && <Field label={t('Nomor WhatsApp')} icon="phone">
+          <input {...bind('contact')} type="tel" autoComplete="tel" required pattern="[+]?[0-9]{9,15}" placeholder="081234567890" title={t('Masukkan 9–15 angka tanpa spasi')} />
         </Field>}
         <div className="consult-pair">
-          <Field label="Tanggal rencana">
+          <Field label={t('Tanggal rencana')}>
             <input {...bind('date')} type="date" required />
           </Field>
-          <Field label="Jumlah tamu (opsional)" icon="guests">
+          <Field label={t('Jumlah tamu (opsional)')} icon="guests">
             <input {...bind('guests')} type="number" min="1" placeholder="300" />
           </Field>
         </div>
-        <Field label="Pilihan paket" icon="package">
+        <Field label={t('Pilihan paket')} icon="package">
           <select {...bind('packageName')}>
-            <option value="">Belum menentukan paket</option>
+            <option value="">{t('Belum menentukan paket')}</option>
             {data.packages.map(pkg => <option key={pkg.name}>{pkg.name}</option>)}
           </select>
         </Field>
@@ -71,7 +73,7 @@ export default function Consultation({ data, form, setForm, onSubmit }) {
           <strong>{selected.price}</strong>
         </p>}
         <button type="submit" disabled={pending}>
-          {pending ? 'Mengirim…' : data.phone ? 'Lanjut ke WhatsApp' : 'Kirim permintaan konsultasi'}
+          {t(pending ? 'Mengirim…' : data.phone ? 'Lanjut ke WhatsApp' : 'Kirim permintaan konsultasi')}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
         </button>
       </form>

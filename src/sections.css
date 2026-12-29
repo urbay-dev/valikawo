@@ -40,9 +40,30 @@
 .service-art span::after {content:"";width:54px;height:1px;background:#fff9}
 .service-copy h2 {margin:16px 0 32px;text-wrap:balance}
 .service-copy em {color:#8c6a47}
-.stage-picker {display:flex;gap:clamp(18px,3vw,48px);border-bottom:1px solid #d7cbbc;margin-bottom:14px}
-.stage-picker button {font-size:13px;font-weight:500;padding:14px 0;color:#756b5f;border-bottom:2px solid transparent}
-.stage-picker button[aria-pressed=true] {border-color:#8c6a47;color:#34281b}
+.stage-picker {
+  display:flex;
+  gap:6px;
+  margin:24px 0 10px;
+  border:0;
+}
+.stage-picker button {
+  flex:1 0 auto;
+  font-weight:500;
+  min-height:46px;
+  padding:10px 6px;
+  font-size:clamp(11px,3vw,13px);
+  border:1px solid #c9b99f;
+  border-radius:8px;
+  color:#584630;
+  background:#fff;
+  transition:background .25s,color .25s,transform .2s;
+}
+.stage-picker button[aria-pressed=true] {
+  background:#40372b;
+  border-color:#40372b;
+  color:#fffaf1;
+}
+.stage-picker button:active {transform:scale(.97)}
 .service-row {border-bottom:1px solid #e5ded4}
 .service-row button {
   display:flex;
@@ -69,7 +90,7 @@
 .service-detail li+li {margin-top:8px}
 
 #portofolio {padding-inline:0}
-.gallery-heading {margin:0 var(--edge) 40px;display:flex;align-items:end;justify-content:space-between;gap:24px}
+.gallery-heading {margin:0 var(--edge) 40px}
 .gallery-heading h2 {margin-top:14px}
 .gallery-window {overflow:clip}
 .gallery-track {
@@ -85,9 +106,6 @@
 .gallery-photo:only-child {margin:auto}
 .gallery-photo img[src="/celebration.webp"] {object-position:center 32%}
 .gallery-photo:focus-visible {outline:3px solid white;outline-offset:-6px}
-.motion-controls {display:flex;align-items:center;justify-content:center;gap:12px}
-.motion-controls button {width:44px;height:44px;border:1px solid #ac9880;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
-.motion-controls button:hover {background:var(--ink);color:white}
 .gallery-track.review-track {--step:36vw;--gap:22px}
 .review-track figure {
   flex:0 0 calc(var(--step) - var(--gap));
@@ -107,7 +125,6 @@
 @media(max-width:960px){
   .service-wrap {grid-template-columns:38% 1fr;gap:5%}
   #portofolio .gallery-track {--step:46vw}
-  .stage-picker {gap:18px}
   .service-detail > div {padding-right:0}
 }
 @media(max-width:760px){
@@ -117,9 +134,8 @@
   .service-art {position:relative;top:auto;height:clamp(148px,42vw,245px);width:100%}
   .service-art div {padding:42px 6% 4%;font-size:9px}
   .service-art span {font-size:36px}
-  .stage-picker {justify-content:space-between;gap:6px}
-  .stage-picker button {font-size:12px}
-  .gallery-heading {flex-direction:column;align-items:start;margin-bottom:26px}
+  .service-detail > div {padding-left:28px}
+  .gallery-heading {margin-bottom:26px}
   #portofolio .gallery-track {--step:76vw;--gap:8px}
   #portofolio .gallery-window {gap:8px}
   .gallery-track .gallery-photo {height:clamp(175px,50vw,270px)}
@@ -192,4 +208,33 @@
   .footer-contact {padding:30px 0;border-block:1px solid #ddc29b45}
   .footer-contact a {margin-top:20px;gap:24px;padding:14px 20px}
   .footer-base {flex-direction:column-reverse;gap:15px;font-size:11px;padding:18px 0 30px}
+}
+.floating-wa {
+  position:fixed;
+  z-index:40;
+  right:calc(clamp(16px,2vw,32px) + env(safe-area-inset-right));
+  bottom:calc(clamp(16px,2vw,32px) + env(safe-area-inset-bottom));
+  display:grid;
+  place-items:center;
+  width:clamp(52px,5vw,60px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#128c52;
+  color:white;
+  border:2px solid #ffffffdb;
+  box-shadow:0 5px 18px #17291f38;
+  transition:transform .25s ease, background .25s;
+}
+.floating-wa svg {width:62%}
+.floating-wa:hover {background:#087842;transform:translateY(-3px)}
+.floating-wa:focus-visible {outline:3px solid #bd995e;outline-offset:3px}
+@media(min-width:761px) {
+  .site-footer .footer-base {padding-right:72px}
+}
+@media(max-width:760px) {
+  .site-footer .footer-base {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-window .gallery-track {overflow-x:auto;padding-bottom:12px}
 }

@@ -1,17 +1,19 @@
+import { useLanguage } from './Language';
 import React from 'react';
 import './about.css';
 
 export default function About({ about }) {
+  const { t } = useLanguage();
   const [opening, ...ending] = about.title.split(', ');
   return (
     <section id="tentang" aria-labelledby="about-title">
       <div className="about-portraits">
         <div className="about-main">
-          <img loading="lazy" src={about.image1} alt="Tim Valika di lokasi resepsi" />
+          <img loading="lazy" src={about.image1} alt={t('Tim Valika di lokasi resepsi')} />
         </div>
-        <span className="about-year">Sejak <b>2019</b></span>
+        <span className="about-year">{t('Sejak')} <b>2019</b></span>
         <div className="about-inset">
-          <img loading="lazy" src={about.image2} alt="Pendamping Valika dengan payung di taman" />
+          <img loading="lazy" src={about.image2} alt={t('Pendamping Valika dengan payung di taman')} />
         </div>
       </div>
       <div className="about-story">

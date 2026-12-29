@@ -1,6 +1,6 @@
 .valika-page { --edge: max(6vw, (100vw - 1480px)/2); --paper: #faf7f2; --ink: #25251f; color:var(--ink); }
 .valika-page :is(h1,h2,h3,blockquote,.gallery-photo span,.facts strong) {font-family:"Cormorant Garamond",Georgia,serif}
-.masthead,.slide-controls,.cover-links,.facts,.inquire,.primary-link,.masthead nav {display:flex;align-items:center}
+.masthead,.slide-controls,.cover-links,.facts,.primary-link,.masthead nav {display:flex;align-items:center}
 .masthead {justify-content:space-between;left:var(--edge);right:var(--edge)}
 .masthead {position:fixed;top:0;height:92px;color:var(--ink);z-index:50;border-bottom:1px solid #d5ccbe;transition:height .4s,color .3s}
 .masthead::before {content:"";position:absolute;inset:0 calc(-1 * var(--edge));background:var(--paper);opacity:1;z-index:-1;transition:opacity .35s}
@@ -14,10 +14,8 @@
 .masthead nav a:hover::after,.text-link::after {transform:scaleX(1)}
 .text-link:hover::after {transform:scaleX(.5)}
 .masthead,.cover-links {font-size:13px;letter-spacing:.03em;font-weight:500}
-.inquire,.primary-link {gap:24px;border:1px solid #ffffff99;padding:13px 23px;border-radius:2px;transition:color .3s,background .3s}
-.inquire svg {transform:rotate(-40deg);width:18px}
-.inquire {border-color:#92826b}
-.inquire:hover,.primary-link:hover {background:#735b41;color:white}
+.primary-link {gap:24px;border:1px solid #ffffff99;padding:13px 23px;border-radius:2px;transition:color .3s,background .3s}
+.primary-link:hover {background:#735b41;color:white}
 .menu-toggle {display:none}
 .cover-kicker,.gallery-photo small,#testimoni small,.facts {text-transform:uppercase;font-size:10px;letter-spacing:.23em;font-weight:500}
 .primary-link svg {transition:transform .3s}
@@ -46,8 +44,6 @@ dialog p {margin:14px}
 body:has(dialog[open]) {overflow:hidden}
 #testimoni {padding:100px 0;background:#f3ede3}
 #testimoni small {margin:8px 0 0;color:#705835}
-#testimoni button {border-color:#ac9880}
-#testimoni button:hover {background:var(--ink);color:white}
 @media(max-width:960px) {
   .masthead {height:78px}
   .masthead img {width:150px}
@@ -55,12 +51,9 @@ body:has(dialog[open]) {overflow:hidden}
   .masthead nav.expanded {display:flex;position:absolute;top:100%;left:calc(-1 * var(--edge));width:100vw;background:var(--paper);padding:24px 0 36px;flex-direction:column;gap:10px}
   .menu-toggle {display:grid;gap:7px;padding:14px 0 14px 14px}
   .menu-toggle i {width:25px;height:1px;background:currentColor}
-  .inquire {margin-left:auto;margin-right:12px}
   .facts div {flex-direction:column;gap:0}
 }
 @media(max-width:640px) {
-  .inquire {font-size:11px;padding:10px 14px;margin-right:2px}
-  .inquire svg {display:none}
   .slide-controls {gap:10px}
   .slide-controls i {width:28px}
   .facts {font-size:9px;letter-spacing:.08em;padding:24px 0}
